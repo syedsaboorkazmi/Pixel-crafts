@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>Pixel Crafts | Event & SMD Booking</title>
+<style>
+:root{--bg:#071426;--panel:#10233d;--panel2:#132b49;--blue:#42a5ff;--cyan:#70d8ff;--white:#f5f8ff;--muted:#a9bad0;--line:#294360;--green:#37c98b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071426,#0b1d33 60%,#102b49);color:var(--white);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:16px 18px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#081629ed;backdrop-filter:blur(10px);z-index:3}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#1e6fd0,#7ddcff);display:grid;place-items:center;color:#06172c;font-size:30px;font-weight:900;box-shadow:0 8px 25px #168bdb55}
+.brand{font-size:20px;font-weight:850;letter-spacing:1px}.sub{color:var(--muted);font-size:12px}
+nav{display:flex;gap:8px;padding:12px 16px;overflow:auto;max-width:940px;margin:auto}
+button,.navbtn{border:1px solid var(--line);background:#112844;color:var(--white);border-radius:12px;padding:10px 14px;font-weight:650;cursor:pointer}
+.navbtn.active,button.primary{background:linear-gradient(100deg,#1674d2,#35a9e9);border:0;color:white}
+main{max-width:900px;margin:auto;padding:10px 16px 42px}.hero{padding:28px 20px;border:1px solid #27517a;border-radius:22px;background:radial-gradient(circle at 90% 10%,#1c6fa955,transparent 38%),linear-gradient(130deg,#102b49,#0d1d33);margin:8px 0 22px}
+h1{font-size:29px;line-height:1.15;margin:0 0 10px}.hero p,.muted{color:var(--muted)}.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:2px;font-size:11px}
+h2{font-size:21px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.service,.panel{background:linear-gradient(150deg,#132c49,#0e2037);border:1px solid var(--line);border-radius:17px;padding:16px}.service .emoji{font-size:28px}.service h3{margin:7px 0 3px;font-size:16px}.service p{margin:0;color:var(--muted);font-size:13px}
+form{display:grid;gap:12px}.field{display:grid;gap:5px}label{font-size:13px;color:#d5e4f5;font-weight:650}input,select,textarea{width:100%;border:1px solid #34516e;background:#08192d;color:white;border-radius:11px;padding:12px;font:inherit}input[type=file]{padding:9px}textarea{min-height:82px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{width:100%;padding:13px}.hidden{display:none!important}.booking{border:1px solid var(--line);background:#10243c;border-radius:13px;padding:13px;margin:10px 0}.booking strong{display:block}.tag{display:inline-block;font-size:11px;color:#9ee1ff;background:#16456a;padding:3px 8px;border-radius:20px;margin-top:5px}.notice{border:1px solid #315577;background:#0b1c30;border-radius:12px;padding:12px;color:var(--muted);font-size:13px}.success{color:#8af0c1}.danger{color:#ffb4b4}.amount{font-size:22px;font-weight:800;color:var(--cyan)}footer{text-align:center;color:#8298b1;padding:22px;font-size:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:23px 17px}}
+</style>
+</head>
+<body>
+<header><div class="logo">P</div><div><div class="brand">PIXEL CRAFTS</div><div class="sub">EVENT MANAGEMENT · SMD BOOKING</div></div></header>
+<nav>
+<button class="navbtn active" data-page="home">Home</button>
+<button class="navbtn" data-page="booking">Book Now</button>
+<button class="navbtn" data-page="payment">Payment</button>
+<button class="navbtn" data-page="admin">Admin Demo</button>
+</nav>
+<main>
+<section id="home">
+<div class="hero"><div class="eyebrow">WE SET THE STAGE</div><h1>Your Event.<br>Our Production.</h1><p>Professional SMD screens, sound, lighting and complete event production — all in one place.</p><button class="primary" onclick="show('booking')">Request a Booking →</button></div>
+<h2>Our Services</h2><div class="grid">
+<div class="service"><div class="emoji">🖥️</div><h3>SMD LED Screens</h3><p>Indoor & outdoor LED display solutions.</p></div>
+<div class="service"><div class="emoji">🔊</div><h3>Sound System</h3><p>Professional event audio setup.</p></div>
+<div class="service"><div class="emoji">💡</div><h3>Lighting</h3><p>Stage and event lighting arrangements.</p></div>
+<div class="service"><div class="emoji">🎤</div><h3>Stage & Production</h3><p>Stage setup and complete event support.</p></div>
+</div>
+<h2>How booking works</h2><div class="panel"><p>1. Send your event requirements.</p><p>2. Pixel Crafts provides a quotation.</p><p>3. Pay the 10% advance and submit payment proof.</p><p>4. Your booking is confirmed after admin verifies the advance.</p></div>
+</section>
+
+<section id="booking" class="hidden">
+<h2>Request a Booking</h2><p class="muted">Share your details. We will contact you with a quotation.</p>
+<div class="panel"><form id="bookingForm">
+<div class="field"><label>Customer name *</label><input name="name" required placeholder="Enter your full name"></div>
+<div class="two">
+<div class="field"><label>Mobile number *</label><input name="phone" required inputmode="tel" placeholder="03XXXXXXXXX"></div>
+<div class="field"><label>Email address *</label><input name="email" type="email" required placeholder="you@example.com"></div>
+</div>
+<div class="two"><div class="field"><label>Event type *</label><select name="event" required><option value="">Select event</option><option>Wedding</option><option>Corporate event</option><option>Concert / Show</option><option>Birthday</option><option>School / College</option><option>Other</option></select></div>
+<div class="field"><label>Services required *</label><select name="service" required><option value="">Choose service</option><option>SMD LED Screens</option><option>Sound System</option><option>Lighting</option><option>Stage & Production</option><option>Complete Event Package</option></select></div></div>
+<div class="two"><div class="field"><label>Event date *</label><input name="date" type="date" required></div><div class="field"><label>City / venue *</label><input name="location" required placeholder="e.g. Islamabad"></div></div>
+<div class="field"><label>Estimated event budget (PKR)</label><input name="budget" type="number" min="0" placeholder="Optional"></div>
+<div class="field"><label>Additional details</label><textarea name="details" placeholder="Screen size, event timing, venue or other requirements"></textarea></div>
+<button class="primary wide" type="submit">Send Booking Request</button><div id="success" class="muted" role="status"></div>
+</form></div>
+</section>
+
+<section id="payment" class="hidden">
+<h2>Advance Payment</h2>
+<div class="panel">
+<p>After receiving your request, Pixel Crafts will share a quotation. The advance is 10% of the approved quotation.</p>
+<div class="notice">Example: If your quotation is PKR 100,000, the 10% advance is PKR 10,000 and the remaining balance is PKR 90,000.</div>
+<h3>Submit payment proof</h3>
+<form id="paymentForm">
+<div class="field"><label>Booking reference *</label><input name="ref" required placeholder="Enter your booking reference"></div>
+<div class="field"><label>Payment method *</label><select name="method" required><option value="">Choose payment method</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select></div>
+<div class="field"><label>Amount paid (PKR) *</label><input name="amount" type="number" min="1" required placeholder="Enter advance amount"></div>
+<div class="field"><label>Transaction ID *</label><input name="transaction" required placeholder="Enter transaction/reference ID"></div>
+<div class="field"><label>Receipt screenshot (optional)</label><input name="receipt" type="file" accept="image/*"></div>
+<button class="primary wide" type="submit">Submit for Verification</button><div id="paymentMsg" class="muted" role="status"></div>
+</form>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<h2>Admin Demo Panel</h2>
+<div class="notice danger">Demo only: this browser-only admin view is NOT secure. Do not use it for real customer data or payments. A real secure login, online database, private receipt storage and email service must be connected before launch.</div>
+<div class="panel">
+<div id="loginBox"><form id="loginForm"><div class="field"><label>Demo password</label><input name="password" type="password" required placeholder="Demo password"></div><button class="primary" type="submit">Open Demo Admin</button><p class="muted">Demo password: PixelDemo123</p></form></div>
+<div id="adminArea" class="hidden">
+<div class="two"><button class="primary" onclick="renderBookings()">Refresh</button><button onclick="exportBookings()">Export CSV</button></div>
+<div id="bookingsList"></div>
+</div></div>
+</section>
+</main>
+<footer>© Pixel Crafts · Event Management & SMD Booking</footer>
+<script>
+const pages=['home','booking','payment','admin'];
+function show(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='admin'&&sessionStorage.getItem('pcAdmin')==='yes'){document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminArea').classList.remove('hidden');renderBookings()}window.scrollTo(0,0)}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+const getData=()=>JSON.parse(localStorage.getItem('pixelCraftsBookings')||'[]');
+const saveData=a=>localStorage.setItem('pixelCraftsBookings',JSON.stringify(a));
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();const item=Object.fromEntries(new FormData(e.target).entries());item.created=new Date().toLocaleString();item.ref='PC-'+Date.now().toString().slice(-8);item.bookingStatus='Pending';item.paymentStatus='Unpaid';item.quote=0;item.advance=0;item.balance=0;
+ const all=getData();all.unshift(item);saveData(all);e.target.reset();
+ document.getElementById('success').innerHTML='Request saved on this device. Your reference is <b>'+item.ref+'</b>. Use WhatsApp below to send details to Pixel Crafts.';
+ const msg=`New Pixel Crafts booking request%0AReference: ${item.ref}%0AName: ${item.name}%0APhone: ${item.phone}%0AEmail: ${item.email}%0AEvent: ${item.event}%0AService: ${item.service}%0ADate: ${item.date}%0ALocation: ${item.location}%0ABudget: ${item.budget||'Not provided'}%0ADetails: ${item.details||'None'}`;
+ document.getElementById('success').innerHTML+=`<p><a style="color:#70d8ff" target="_blank" rel="noopener" href="https://wa.me/923045625335?text=${msg}">Send booking details on WhatsApp</a></p>`;
+});
+document.getElementById('paymentForm').addEventListener('submit',e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());const all=getData();const b=all.find(x=>x.ref===data.ref);
+ if(!b){document.getElementById('paymentMsg').textContent='Booking reference not found in this browser. Contact Pixel Crafts on WhatsApp.';return}
+ b.paymentMethod=data.method;b.amountSubmitted=Number(data.amount);b.transaction=data.transaction;b.receiptName=data.receipt?.name||'';b.paymentStatus='Verification Pending';b.paymentSubmitted=new Date().toLocaleString();saveData(all);e.target.reset();
+ document.getElementById('paymentMsg').textContent='Payment details submitted for admin verification. This demo stores details only on this device.';
+});
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();if(new FormData(e.target).get('password')==='PixelDemo123'){sessionStorage.setItem('pcAdmin','yes');document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminArea').classList.remove('hidden');renderBookings()}else alert('Incorrect demo password')});
+function renderBookings(){const list=document.getElementById('bookingsList'),all=getData();list.innerHTML='';if(!all.length){list.innerHTML='<p class="muted">No booking requests saved yet.</p>';return}
+ all.forEach(b=>{const d=document.createElement('div');d.className='booking';const title=document.createElement('strong');title.textContent=b.name+' — '+b.event+' ('+b.ref+')';d.append(title);const p=document.createElement('p');p.className='muted';p.textContent=[b.phone,b.email,b.service,b.date,b.location,'Budget: '+(b.budget||'Not provided'),'Quote: PKR '+(b.quote||0),'Advance: PKR '+(b.advance||0),'Balance: PKR '+(b.balance||0),'Booking: '+b.bookingStatus,'Payment: '+b.paymentStatus,b.paymentMethod,b.transaction].filter(Boolean).join(' · ');d.append(p);
+ const quote=document.createElement('input');quote.type='number';quote.min='0';quote.placeholder='Set quotation (PKR)';quote.value=b.quote||'';d.append(quote);
+ const calc=document.createElement('button');calc.textContent='Save quotation & calculate 10%';calc.onclick=()=>{b.quote=Number(quote.value)||0;b.advance=Math.ceil(b.quote*.10);b.balance=b.quote-b.advance;saveData(all);renderBookings()};d.append(calc);
+ const controls=document.createElement('div');controls.style='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';
+ const verify=document.createElement('button');verify.textContent='Verify advance & confirm';verify.onclick=()=>{if(!b.amountSubmitted||b.amountSubmitted<b.advance){alert('Submitted payment must cover the 10% advance first.');return}b.paymentStatus='Paid';b.bookingStatus='Confirmed';saveData(all);renderBookings()};controls.append(verify);
+ const complete=document.createElement('button');complete.textContent='Mark completed';complete.onclick=()=>{b.bookingStatus='Completed';saveData(all);renderBookings()};controls.append(complete);d.append(controls);list.append(d)});
+}
+function exportBookings(){const all=getData();if(!all.length){alert('No bookings to export yet.');return}const keys=['ref','name','phone','email','event','service','date','location','budget','details','quote','advance','balance','bookingStatus','paymentStatus','paymentMethod','amountSubmitted','transaction','created'];const csv=[keys.join(','),...all.map(x=>keys.map(k=>'"'+String(x[k]??'').replaceAll('"','""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pixel-crafts-bookings.csv';a.click();URL.revokeObjectURL(a.href)}
+</script>
+</body></html>
